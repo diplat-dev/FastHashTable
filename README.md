@@ -26,12 +26,6 @@ The project currently includes:
 This is a benchmark and optimization lab first. The API is intentionally
 experimental and may change when measurement justifies a faster contract.
 
-## Status
-
-FastHashTable is pre-release research code. It is useful for benchmarking,
-experimentation, and hardware-specific tuning, but it is not yet a stable
-drop-in container library.
-
 ## Requirements
 
 - Windows x64.
@@ -78,6 +72,32 @@ build\benchmark-results.json
 ```
 
 `build\` is generated output and is intentionally ignored by Git.
+
+## Benchmark Snapshot
+
+Representative full-scale results from the Ryzen AI 9 HX 370 tuning run:
+
+| Case | Median |
+| --- | ---: |
+| `direct-index-hot` | `0.359 ns/op` |
+| `direct-index-90` | `0.527 ns/op` |
+| `direct-index-chain-hot` | `1.017 ns/op` |
+| `batch-lookup-90@87.5%` | `13.993 ns/op` |
+| `lookup-90@87.5%` | `21.281 ns/op` |
+
+Representative external baseline results from the same shootout run:
+
+| Baseline | `lookup-90@87.5%` median |
+| --- | ---: |
+| FastHashTable `avx2-32-splitmix-lto-packed-batch64` | `21.281 ns/op` |
+| `ankerl::unordered_dense` | `23.272 ns/op` |
+| `robin_hood::unordered_flat_map` | `24.708 ns/op` |
+| `ska::flat_hash_map` | `28.513 ns/op` |
+| `std::unordered_map` | `62.862 ns/op` |
+
+These numbers are local benchmark results, not portable guarantees. The
+sub-1 ns direct-index cases are dense-key throughput ceilings; the arbitrary-key
+hash-table cases are memory and TLB sensitive at full scale.
 
 ## External Baselines
 
