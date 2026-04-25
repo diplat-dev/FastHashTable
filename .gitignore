@@ -1,0 +1,33 @@
+# Build outputs
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.dll
+
+# Profiling and benchmark-generated data
+*.profraw
+*.profdata
+benchmark-report.txt
+benchmark-results.csv
+benchmark-results.json
+
+# Optional third-party baselines fetched by scripts/fetch_baselines.py
+third_party/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Editors and operating systems
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+.DS_Store
